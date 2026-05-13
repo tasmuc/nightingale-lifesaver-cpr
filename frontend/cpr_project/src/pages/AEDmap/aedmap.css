@@ -1,0 +1,508 @@
+@import '../../style.css';
+
+.aedapp {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fff 0%, #fff 40%, #f7fafc 100%);
+}
+
+.aedapp-header {
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.aedapp-header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .aedapp-header-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.aedapp-header-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.aedapp-header-icon {
+  background: var(--primary-red);
+  color: var(--white);
+  border-radius: 10px;
+  padding: 8px;
+  display: grid;
+  place-items: center;
+}
+
+.aedapp-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+/* Search Bar Styles */
+.aedapp-search {
+  width: 100%;
+  max-width: 500px;
+}
+
+.aedapp-search-container {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+  border: 1px solid var(--border);
+  height: 44px;
+  overflow: visible; /* Changed from hidden to visible to allow dropdown to show outside */
+  z-index: 1; /* Ensure dropdown appears above other elements */
+}
+
+.aedapp-search-container.focused {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+  border-color: var(--primary-red);
+}
+
+.aedapp-search-icon {
+  margin-left: 14px;
+  color: var(--text-light);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.aedapp-search-input {
+  flex: 1;
+  border: none;
+  padding: 0 14px;
+  font-size: 15px;
+  background: transparent;
+  outline: none;
+  min-width: 0;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* Supprimer le fond bleu sur autofill */
+.aedapp-search-input:-webkit-autofill,
+.aedapp-search-input:-webkit-autofill:hover, 
+.aedapp-search-input:-webkit-autofill:focus, 
+.aedapp-search-input:-webkit-autofill:active  {
+  -webkit-box-shadow: 0 0 0 30px white inset !important;
+  -webkit-text-fill-color: inherit !important;
+}
+
+.aedapp-search-clear {
+  background: none;
+  border: none;
+  color: var(--text-light);
+  padding: 0 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.aedapp-search-clear:hover {
+  color: var(--text-dark);
+}
+
+.aedapp-search-button {
+  background: var(--primary-red);
+  color: white;
+  border: none;
+  padding: 0 20px;
+  height: 100%;
+  border-radius: 0 8px 8px 0;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: none;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.aedapp-search-button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(255, 255, 255, 0.2), transparent);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.aedapp-search-button:not(:disabled):hover {
+  background: var(--dark-red);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.aedapp-search-button:not(:disabled):hover::after {
+  opacity: 1;
+}
+
+.aedapp-search-button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.aedapp-search-button:disabled {
+  background: #e5e7eb;
+  color: #9ca3af;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.aedapp-search-button:focus-visible {
+  outline: 2px solid var(--primary-red);
+  outline-offset: 2px;
+}
+
+/* Add search icon to the button */
+.aedapp-search-button .search-icon {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Loading state */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.aedapp-search-button .loading-icon {
+  animation: spin 1s linear infinite;
+  display: none;
+}
+
+.aedapp-search-button:disabled .search-icon {
+  display: none;
+}
+
+.aedapp-search-button:disabled .loading-icon {
+  display: block;
+}
+
+@media (max-width: 767px) {
+  .aedapp-search {
+    width: 100%;
+  }
+  
+  .aedapp-search-button {
+    padding: 0 16px;
+    font-size: 14px;
+  }
+  
+  .aedapp-search-input {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+}
+
+.aedapp-fab {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 50;
+  background: var(--primary-red);
+  color: var(--white);
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 17px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.aedapp-fab:hover { background: var(--dark-red); }
+
+.aedapp-main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.aedapp-card {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.aedapp-card-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  color: #fff;
+  background: linear-gradient(90deg, var(--primary-red), var(--dark-red));
+}
+
+.aedapp-count { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+
+.aedapp-mapwrap { position: relative; min-height: 560px; background: #f3f4f6; }
+
+.aedapp-loading { height: 560px; display: grid; place-items: center; }
+.aedapp-loading-inner { text-align: center; color: var(--text-light); }
+.aedapp-spinner { color: var(--primary-red); margin: 0 auto 8px; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Responsive Design */
+@media (max-width: 639px) {
+  .aedapp-header-inner { padding: 14px 16px; }
+  .aedapp-title { font-size: 18px; }
+  .aedapp-main { padding: 12px; }
+  .aedapp-card-bar { padding: 10px 12px; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .aedapp-count { font-size: 14px; }
+  .aedapp-mapwrap { min-height: 50vh; }
+  .aedapp-loading { height: 50vh; }
+  .aedapp-item { padding: 12px; }
+  .aedapp-item-sub { font-size: 13px; }
+  .aedapp-item-meta { font-size: 11px; }
+  .aedapp-empty { padding: 20px; text-align: center; }
+  .aedapp-fab { 
+    right: 16px; 
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    font-size: 15px; 
+    padding: 12px 16px;
+    border-radius: 50px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  .aedform-modal {
+    max-height: 85vh;
+    margin: 0 12px;
+  }
+  
+  .aedform-body {
+    padding: 16px;
+  }
+}
+
+/* Tablet */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .aedapp-mapwrap { min-height: 50vh; }
+  .aedapp-loading { height: 50vh; }
+  .aedapp-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .aedapp-mapwrap { min-height: 60vh; }
+  .aedapp-loading { height: 60vh; }
+  .aedapp-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.aedapp-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding-bottom: 20px;
+}
+
+/* Suggestions dropdown */
+.suggestions-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 300px;
+  overflow-y: auto;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  z-index: 1000;
+  margin: 0;
+  padding: 8px 0;
+  list-style: none;
+  border: 1px solid var(--border);
+  transform-origin: top;
+  will-change: transform, opacity;
+}
+
+.suggestion-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  position: relative;
+  color: var(--text-dark);
+}
+
+.suggestion-item:hover,
+.suggestion-item.selected {
+  background-color: #f8f9fa;
+}
+
+.suggestion-icon {
+  margin-right: 12px;
+  color: var(--text-light);
+  flex-shrink: 0;
+}
+
+.suggestion-item:hover .suggestion-icon,
+.suggestion-item.selected .suggestion-icon {
+  color: var(--primary-red);
+}
+
+.suggestion-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.suggestion-main {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.suggestion-details {
+  font-size: 13px;
+  color: var(--text-light);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.suggestion-badge {
+  background: var(--primary-red);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+.suggestion-item.loading {
+  justify-content: center;
+  padding: 16px;
+  color: var(--text-light);
+  cursor: default;
+}
+
+/* Responsive grid handled in media queries above */
+
+.aedapp-item {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.aedapp-item:hover { box-shadow: var(--shadow-lg); transform: translateY(-1px); }
+
+.aedapp-item-row { display: flex; align-items: flex-start; gap: 12px; }
+.aedapp-item-icon { background: #fee2e2; color: var(--primary-red); padding: 8px; border-radius: 10px; flex-shrink: 0; display: grid; place-items: center; }
+.aedapp-item-body { min-width: 0; }
+.aedapp-item-title { margin: 0; font-weight: 600; color: var(--text-dark); white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.aedapp-item-sub { margin: 4px 0 0; font-size: 14px; color: var(--text-light); }
+.aedapp-item-meta { margin-top: 6px; font-size: 12px; color: #2563eb; font-weight: 600; }
+
+.aedapp-empty {
+  margin-top: 20px;
+  background: var(--white);
+  border-radius: 12px;
+  padding: 32px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.aedapp-empty h3 { margin: 0 0 8px; color: var(--text-dark); }
+.aedapp-empty p { margin: 0 0 16px; color: var(--text-light); }
+
+.aedapp-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  background: var(--primary-red);
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 17px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.aedapp-primary-btn:hover { background: var(--dark-red); }
+
+.aedform-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: grid; place-items: center; padding: 16px; z-index: 1000; }
+.aedform-modal { 
+  background: var(--white); 
+  width: 100%; 
+  max-width: 520px; 
+  max-height: 90vh; 
+  overflow: auto; 
+  border-radius: 12px; 
+  box-shadow: var(--shadow-lg);
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+.aedform-header { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--border); background: var(--white); }
+.aedform-close { background: transparent; border: none; color: var(--text-light); cursor: pointer; transition: var(--transition); }
+.aedform-close:hover { color: var(--text-dark); }
+.aedform-body { padding: 20px; display: grid; gap: 14px; }
+.aedform-error { background: #fee2e2; border: 1px solid #fecaca; color: #b91c1c; padding: 10px 12px; border-radius: 8px; }
+.aedform-group label { display: block; font-size: 14px; font-weight: 600; color: var(--text-dark); margin-bottom: 6px; }
+.aedform-input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; outline: none; transition: var(--transition); }
+.aedform-input:focus { border-color: var(--primary-red); box-shadow: 0 0 0 3px rgba(220,38,38,0.15); }
+.aedform-textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; outline: none; resize: none; transition: var(--transition); }
+.aedform-textarea:focus { border-color: var(--primary-red); box-shadow: 0 0 0 3px rgba(220,38,38,0.15); }
+.aedform-row { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 640px) { .aedform-row { grid-template-columns: 1fr 1fr; } }
+.aedform-col label { display: block; font-size: 14px; font-weight: 600; color: var(--text-dark); margin-bottom: 6px; }
+.aedform-geo { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 12px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 10px; cursor: pointer; transition: var(--transition); }
+.aedform-geo:hover { background: #dbeafe; }
+.aedform-actions { display: flex; gap: 10px; padding-top: 8px; }
+.aedform-btn { flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: var(--transition); }
+.aedform-btn-primary { background: var(--primary-red); color: #fff; border-color: var(--primary-red); }
+.aedform-btn-primary:hover { background: var(--dark-red); border-color: var(--dark-red); }
+.aedform-btn-secondary { background: #fff; color: var(--text-dark); }
+.aedform-btn-secondary:hover { background: #f9fafb; }
